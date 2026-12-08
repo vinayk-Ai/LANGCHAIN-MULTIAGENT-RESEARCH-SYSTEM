@@ -30,6 +30,51 @@ html, body, [class*="css"] {
         linear-gradient(180deg, #07111f 0%, #0a1729 100%);
 }
 
+/* ── Markdown content (Day & Night mode safe) ── */
+div[data-testid="stMarkdownContainer"],
+div[data-testid="stMarkdownContainer"] p,
+div[data-testid="stMarkdownContainer"] li,
+div[data-testid="stMarkdownContainer"] span,
+div[data-testid="stMarkdownContainer"] td,
+div[data-testid="stMarkdownContainer"] th,
+div[data-testid="stMarkdownContainer"] blockquote {
+    color: #dbe6f5 !important;
+}
+
+div[data-testid="stMarkdownContainer"] h1,
+div[data-testid="stMarkdownContainer"] h2,
+div[data-testid="stMarkdownContainer"] h3,
+div[data-testid="stMarkdownContainer"] h4,
+div[data-testid="stMarkdownContainer"] strong,
+div[data-testid="stMarkdownContainer"] b {
+    color: #f8fbff !important;
+}
+
+div[data-testid="stMarkdownContainer"] a {
+    color: #38bdf8 !important;
+}
+
+div[data-testid="stMarkdownContainer"] table {
+    background: rgba(13, 27, 46, 0.75) !important;
+    border-collapse: collapse !important;
+    border: 1px solid rgba(56, 189, 248, 0.2) !important;
+}
+
+div[data-testid="stMarkdownContainer"] th {
+    background: rgba(56, 189, 248, 0.12) !important;
+    color: #f8fbff !important;
+    border: 1px solid rgba(56, 189, 248, 0.2) !important;
+}
+
+div[data-testid="stMarkdownContainer"] td {
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+div[data-testid="stMarkdownContainer"] code {
+    background: rgba(56, 189, 248, 0.12) !important;
+    color: #7dd3fc !important;
+}
+
 /* ── Hide default streamlit chrome ── */
 #MainMenu, footer, header { visibility: hidden; }
 .block-container { padding: 2rem 3rem 4rem; max-width: 1200px; }
