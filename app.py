@@ -75,6 +75,16 @@ div[data-testid="stMarkdownContainer"] code {
     color: #7dd3fc !important;
 }
 
+div[data-testid="stMarkdownContainer"] > * {
+    margin-top: 0.35rem !important;
+    margin-bottom: 0.65rem !important;
+}
+
+div[data-testid="stMarkdownContainer"] table {
+    margin: 0.75rem 0 !important;
+    width: 100% !important;
+}
+
 /* ── Hide default streamlit chrome ── */
 #MainMenu, footer, header { visibility: hidden; }
 .block-container { padding: 2rem 3rem 4rem; max-width: 1200px; }
@@ -135,11 +145,10 @@ div[data-testid="stMarkdownContainer"] code {
 
 /* ── Bordered Streamlit containers ── */
 div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: rgba(255, 255, 255, 0.04) !important;
+    background: rgba(13, 27, 46, 0.78) !important;
     border: 1px solid rgba(56, 189, 248, 0.18) !important;
     border-radius: 20px !important;
     padding: 1.5rem 1.75rem !important;
-    backdrop-filter: blur(14px);
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28);
 }
 
