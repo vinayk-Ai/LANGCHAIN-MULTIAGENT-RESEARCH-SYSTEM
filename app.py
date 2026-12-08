@@ -39,9 +39,7 @@ html, body, [class*="css"] {
     .hero { padding: 2rem 0 1.5rem; }
     .hero h1 { font-size: 2.65rem; }
     .hero-sub { font-size: 0.95rem; }
-    .input-card { padding: 1.25rem; border-radius: 16px; }
     .section-heading { margin-top: 1.25rem; }
-    .report-panel, .feedback-panel { padding: 1.25rem; }
 }
 
 /* ── Hero header ── */
@@ -90,38 +88,40 @@ html, body, [class*="css"] {
     margin: 2rem 0;
 }
 
-/* ── Input card ── */
-.input-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(56,189,248,0.18);
-    border-radius: 22px;
-    padding: 2rem 2.5rem;
-    margin-bottom: 2rem;
+/* ── Bordered Streamlit containers ── */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(56, 189, 248, 0.18) !important;
+    border-radius: 20px !important;
+    padding: 1.5rem 1.75rem !important;
     backdrop-filter: blur(14px);
-    box-shadow: 0 10px 40px rgba(0,0,0,0.28);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28);
 }
 
-/* ── Streamlit input overrides ── */
-/* ── Streamlit input overrides ── */
-.stTextInput [data-baseweb="input"],
-.stTextInput [data-baseweb="base-input"] {
+/* ── Streamlit input overrides (Day & Night mode safe) ── */
+div[data-testid="stTextInput"] div[data-testid="stTextInputRootElement"],
+div[data-testid="stTextInput"] div[data-baseweb="input"],
+div[data-testid="stTextInput"] div[data-baseweb="base-input"] {
+    background: #0d1b2e !important;
     background-color: #0d1b2e !important;
     border: 1px solid rgba(56, 189, 248, 0.25) !important;
     border-radius: 12px !important;
     transition: all 0.2s ease !important;
 }
 
-.stTextInput [data-baseweb="base-input"] {
+div[data-testid="stTextInput"] div[data-baseweb="base-input"] {
     border: none !important;
 }
 
-.stTextInput [data-baseweb="input"]:focus-within {
+div[data-testid="stTextInput"] div[data-testid="stTextInputRootElement"]:focus-within,
+div[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within {
     border-color: #38bdf8 !important;
     box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.14) !important;
 }
 
-.stTextInput input {
-    background-color: transparent !important;
+div[data-testid="stTextInput"] input {
+    background: #0d1b2e !important;
+    background-color: #0d1b2e !important;
     color: #f8fbff !important;
     -webkit-text-fill-color: #f8fbff !important;
     caret-color: #38bdf8 !important;
@@ -130,14 +130,18 @@ html, body, [class*="css"] {
     padding: 0.8rem 1rem !important;
 }
 
-.stTextInput input::placeholder {
+div[data-testid="stTextInput"] input::placeholder {
     color: #7f93ad !important;
     -webkit-text-fill-color: #7f93ad !important;
     opacity: 1 !important;
 }
 
-.stTextInput label,
-.stTextInput [data-testid="stWidgetLabel"] p {
+div[data-testid="stTextInput"] div[data-testid="InputInstructions"] {
+    color: #7f93ad !important;
+}
+
+div[data-testid="stTextInput"] label,
+div[data-testid="stTextInput"] [data-testid="stWidgetLabel"] p {
     font-family: 'DM Mono', monospace !important;
     font-size: 0.72rem !important;
     letter-spacing: 0.15em !important;
@@ -146,10 +150,11 @@ html, body, [class*="css"] {
     font-weight: 500 !important;
 }
 
-/* ── Button ── */
-.stButton > button {
+/* ── Buttons (including Download button) ── */
+.stButton > button,
+div[data-testid="stDownloadButton"] > button {
     background: linear-gradient(135deg, #38bdf8 0%, #8b5cf6 100%) !important;
-    color: white !important;
+    color: #ffffff !important;
     font-family: 'Syne', sans-serif !important;
     font-weight: 700 !important;
     font-size: 0.95rem !important;
@@ -159,14 +164,16 @@ html, body, [class*="css"] {
     padding: 0.8rem 2.2rem !important;
     cursor: pointer !important;
     transition: all 0.18s ease !important;
-    box-shadow: 0 8px 30px rgba(56,189,248,0.22) !important;
+    box-shadow: 0 8px 30px rgba(56, 189, 248, 0.22) !important;
     width: 100%;
 }
-.stButton > button:hover {
+.stButton > button:hover,
+div[data-testid="stDownloadButton"] > button:hover {
     transform: translateY(-2px) scale(1.01) !important;
-    box-shadow: 0 12px 35px rgba(56,189,248,0.32) !important;
+    box-shadow: 0 12px 35px rgba(56, 189, 248, 0.32) !important;
 }
-.stButton > button:active {
+.stButton > button:active,
+div[data-testid="stDownloadButton"] > button:active {
     transform: translateY(0) !important;
 }
 
@@ -265,23 +272,6 @@ html, body, [class*="css"] {
     font-family: 'DM Sans', sans-serif;
 }
 
-/* ── Report & feedback panels ── */
-.report-panel {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(56,189,248,0.2);
-    border-radius: 20px;
-    padding: 2rem 2.5rem;
-    margin-top: 1rem;
-    backdrop-filter: blur(14px);
-}
-.feedback-panel {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(34,197,94,0.2);
-    border-radius: 20px;
-    padding: 2rem 2.5rem;
-    margin-top: 1rem;
-    backdrop-filter: blur(14px);
-}
 .panel-label {
     font-family: 'DM Mono', monospace;
     font-size: 0.7rem;
@@ -302,14 +292,15 @@ html, body, [class*="css"] {
 /* ── Progress text ── */
 .stSpinner > div { color: #38bdf8 !important; }
 
-/* ── Expander ── */
-details {
-    background: rgba(255,255,255,0.02);
-    border-radius: 14px;
-    padding: 0.3rem 0.8rem;
-    border: 1px solid rgba(255,255,255,0.06);
+/* ── Expander (Day & Night mode safe) ── */
+div[data-testid="stExpander"] details {
+    background: rgba(13, 27, 46, 0.85) !important;
+    border-radius: 14px !important;
+    padding: 0.3rem 0.8rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
-details summary {
+div[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] summary p {
     font-family: 'DM Mono', monospace !important;
     font-size: 0.75rem !important;
     color: #b5c3d9 !important;
@@ -387,25 +378,21 @@ st.markdown("""
 col_input, col_spacer, col_pipeline = st.columns([5, 0.5, 4])
 
 with col_input:
+    with st.container(border=True):
+        topic = st.text_input(
+            "Research Topic",
+            placeholder="e.g. Roadmap for AGI development in next 5 years",
+            key="topic_input",
+            label_visibility="visible",
+        )
 
-    st.markdown('<div class="input-card">', unsafe_allow_html=True)
-
-    topic = st.text_input(
-        "Research Topic",
-        placeholder="e.g. Roadmap for AGI development in next 5 years",
-        key="topic_input",
-        label_visibility="visible",
-    )
-
-    run_btn = st.button(
-        "⚡ Run Research Pipeline",
-        use_container_width=True
-    )
-
-    st.markdown('</div>', unsafe_allow_html=True)
+        run_btn = st.button(
+            "⚡ Run Research Pipeline",
+            use_container_width=True
+        )
 
     st.markdown(
-        "<div style='font-family:DM Mono,monospace;font-size:0.68rem;color:#7f93ad;letter-spacing:0.1em;margin:0.25rem 0 0.6rem;'>TRY A TOPIC</div>",
+        "<div style='font-family:DM Mono,monospace;font-size:0.68rem;color:#7f93ad;letter-spacing:0.1em;margin:0.75rem 0 0.6rem;'>TRY A TOPIC</div>",
         unsafe_allow_html=True,
     )
 
@@ -426,7 +413,6 @@ with col_input:
             )
 
 with col_pipeline:
-
     st.markdown(
         '<div class="section-heading">Pipeline</div>',
         unsafe_allow_html=True
@@ -436,10 +422,8 @@ with col_pipeline:
 
     if st.session_state.error:
         st.error(f"The research pipeline stopped: {st.session_state.error}")
-    done = st.session_state.done
 
     def s(step):
-
         if not r:
             return "waiting"
 
@@ -455,41 +439,16 @@ with col_pipeline:
 
         return "waiting"
 
-    step_card(
-        "01",
-        "Search Agent",
-        s("search"),
-        "Gathers recent web information"
-    )
-
-    step_card(
-        "02",
-        "Reader Agent",
-        s("reader"),
-        "Scrapes & extracts deep content"
-    )
-
-    step_card(
-        "03",
-        "Writer Chain",
-        s("writer"),
-        "Drafts the full research report"
-    )
-
-    step_card(
-        "04",
-        "Critic Chain",
-        s("critic"),
-        "Reviews & scores the report"
-    )
+    step_card("01", "Search Agent", s("search"), "Gathers recent web information")
+    step_card("02", "Reader Agent", s("reader"), "Scrapes & extracts deep content")
+    step_card("03", "Writer Chain", s("writer"), "Drafts the full research report")
+    step_card("04", "Critic Chain", s("critic"), "Reviews & scores the report")
 
 
 # ── Run pipeline ──────────────────────────────────────────────────────────────
 if run_btn:
-
     if not topic.strip():
         st.warning("Please enter a research topic first.")
-
     else:
         st.session_state.results = {}
         st.session_state.running = True
@@ -560,7 +519,6 @@ if st.session_state.running and not st.session_state.done:
 r = st.session_state.results
 
 if r:
-
     st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
 
     st.markdown(
@@ -572,17 +530,11 @@ if r:
     if "search" in r:
         with st.expander("🔍 Search Results (raw)", expanded=False):
             search_output = html.escape(str(r["search"]))
-
             st.markdown(
                 f'''
                 <div class="result-panel">
-                    <div class="result-panel-title">
-                        Search Agent Output
-                    </div>
-
-                    <div class="result-content">
-                        {search_output}
-                    </div>
+                    <div class="result-panel-title">Search Agent Output</div>
+                    <div class="result-content">{search_output}</div>
                 </div>
                 ''',
                 unsafe_allow_html=True
@@ -591,17 +543,11 @@ if r:
     if "reader" in r:
         with st.expander("📄 Scraped Content (raw)", expanded=False):
             reader_output = html.escape(str(r["reader"]))
-
             st.markdown(
                 f'''
                 <div class="result-panel">
-                    <div class="result-panel-title">
-                        Reader Agent Output
-                    </div>
-
-                    <div class="result-content">
-                        {reader_output}
-                    </div>
+                    <div class="result-panel-title">Reader Agent Output</div>
+                    <div class="result-content">{reader_output}</div>
                 </div>
                 ''',
                 unsafe_allow_html=True
@@ -609,19 +555,13 @@ if r:
 
     # Final report
     if "writer" in r:
+        with st.container(border=True):
+            st.markdown(
+                '<div class="panel-label orange">📝 Final Research Report</div>',
+                unsafe_allow_html=True,
+            )
+            st.markdown(r["writer"])
 
-        st.markdown("""
-        <div class="report-panel">
-            <div class="panel-label orange">
-                📝 Final Research Report
-            </div>
-        """, unsafe_allow_html=True)
-
-        st.markdown(r["writer"])
-
-        st.markdown("</div>", unsafe_allow_html=True)
-
-        # Download button
         st.download_button(
             label="⬇ Download Report (.md)",
             data=r["writer"],
@@ -631,17 +571,12 @@ if r:
 
     # Critic feedback
     if "critic" in r:
-
-        st.markdown("""
-        <div class="feedback-panel">
-            <div class="panel-label green">
-                🧐 Critic Feedback
-            </div>
-        """, unsafe_allow_html=True)
-
-        st.markdown(r["critic"])
-
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown(
+                '<div class="panel-label green">🧐 Critic Feedback</div>',
+                unsafe_allow_html=True,
+            )
+            st.markdown(r["critic"])
 
 
 # ── Footer ────────────────────────────────────────────────────────────────────
