@@ -102,21 +102,42 @@ html, body, [class*="css"] {
 }
 
 /* ── Streamlit input overrides ── */
-.stTextInput > div > div > input {
-    background: rgba(255,255,255,0.06) !important;
-    border: 1px solid rgba(56,189,248,0.25) !important;
+/* ── Streamlit input overrides ── */
+.stTextInput [data-baseweb="input"],
+.stTextInput [data-baseweb="base-input"] {
+    background-color: #0d1b2e !important;
+    border: 1px solid rgba(56, 189, 248, 0.25) !important;
     border-radius: 12px !important;
+    transition: all 0.2s ease !important;
+}
+
+.stTextInput [data-baseweb="base-input"] {
+    border: none !important;
+}
+
+.stTextInput [data-baseweb="input"]:focus-within {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.14) !important;
+}
+
+.stTextInput input {
+    background-color: transparent !important;
     color: #f8fbff !important;
+    -webkit-text-fill-color: #f8fbff !important;
+    caret-color: #38bdf8 !important;
     font-family: 'DM Sans', sans-serif !important;
     font-size: 1rem !important;
     padding: 0.8rem 1rem !important;
-    transition: all 0.2s ease !important;
 }
-.stTextInput > div > div > input:focus {
-    border-color: #38bdf8 !important;
-    box-shadow: 0 0 0 4px rgba(56,189,248,0.14) !important;
+
+.stTextInput input::placeholder {
+    color: #7f93ad !important;
+    -webkit-text-fill-color: #7f93ad !important;
+    opacity: 1 !important;
 }
-.stTextInput > label {
+
+.stTextInput label,
+.stTextInput [data-testid="stWidgetLabel"] p {
     font-family: 'DM Mono', monospace !important;
     font-size: 0.72rem !important;
     letter-spacing: 0.15em !important;
